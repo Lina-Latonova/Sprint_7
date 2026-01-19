@@ -1,0 +1,10 @@
+{
+    "markdown.copyFiles.destination": {
+        "python.pythonPath": "\"D:/ПРАКТИКУМ/проекты/Sprint_7/env/Scripts/python.exe\""
+    },
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
+}
