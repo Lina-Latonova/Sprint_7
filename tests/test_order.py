@@ -3,7 +3,6 @@ import allure
 from data.generator import OrderGenerator
 from data.data_provider import FIELD_TRACK, STATUS_CREATED
 
-
 @allure.feature('Создание заказа')
 class TestCreateOrder:
 
@@ -24,9 +23,9 @@ class TestCreateOrder:
         with allure.step(f'Обновить данные заказа цветом: {color}'):
             created_order['order_data']['color'] = color
 
-        with allure.step('Проверить код ответа 201'):
-            response = created_order['response']
-            assert response.status_code == STATUS_CREATED, f"Ожидался код {STATUS_CREATED}, получен {response.status_code}"
+        response = created_order['response']
+        with allure.step(f'Код ответа: {response.status_code}'):
+            assert response.status_code == STATUS_CREATED
 
         with allure.step("Проверить, что в ответе есть поле 'track' (int)"):
             body = response.json()

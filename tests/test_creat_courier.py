@@ -18,11 +18,25 @@ class TestCreatCourier:
 
     @allure.title('Нельзя создать двух одинаковых курьеров')
     @allure.description('Попытка создать курьера с уже существующими данными - возвращает ошибку конфликта.')
-    def test_create_duplicate_courier(self, courier):
-        response = CourierPages.create_courier(courier)
+    def test_create_duplicate_courier():
+        # Генерируем случайные данные для курьера
+        courier_data = CourierGenerator.random_courier()
 
-        assert response.status_code == HTTPStatus.CONFLICT
-        assert response.json().get('message') == DUPLICATE_USERNAME_MESSAGE
+        # Создаем курьера (первый раз)
+        first_response = CourierPages.create_courier(courier_data)
+        assert first_response.status_code == HTTPStatus.CREATED, "Курьер не создался с первого раза"
+
+        # Пытаемся создать курьера с теми же данными (второй раз)
+        second_response = CourierPages.create_courier(courier_data)
+
+        # Проверяем, что при создании дубликата возвращается HTTP 409 Conflict
+        assert second_response.status_code == HTTPStatus.CONFLICT
+
+        # Проверяем, что сообщение об ошибке соответствует ожидаемому
+        assert second_response.json().get('message') == DUPLICATE_USERNAME_MESSAGE
+
+        #Убираем тестовые артефакты
+        CourierPages.delete_courier(courier_data)
 
     @allure.title('Для создания нужны все обязательные поля')
     @allure.description('Если отсутствует login или password — возвращается 400 и сообщение о недостаточности данных.')
